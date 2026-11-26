@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Моя школа — Кабинет старосты 7-Б</title>
+<style>
+  :root {
+    --primary: #1a3a6c;
+    --accent: #0077ff;
+    --sidebar: #142c52;
+    --bg: #f0f3f7;
+    --card: #ffffff;
+    --border: #dfe3eb;
+    --text: #1f2937;
+    --muted: #6b7280;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  html, body { height: 100%; background: var(--bg); color: var(--text); }
+  body { display: flex; flex-direction: column; }
+
+  /* Верхняя панель Моя Школа */
+  header {
+    background: var(--primary);
+    color: #fff;
+    height: 52px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    z-index: 50;
+  }
+  .h-left { display: flex; align-items: center; gap: 14px; }
+  .logo-wrap { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; }
+  .logo-pill { background: var(--accent); font-size: 11px; padding: 2px 8px; border-radius: 5px; font-weight: 600; }
+  .school-select {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+  }
+  .school-select option { color: #111827; background: #fff; }
+
+  .h-right { display: flex; align-items: center; gap: 10px; }
+  .sync-pill {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.12);
+    padding: 4px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+  .dot.offline { background: #f59e0b; box-shadow: 0 0 6px #f59e0b; }
+
+  .user-box {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.1);
+    padding: 4px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+  }
+  .avatar {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: #ef4444; color: #fff;
+    font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .user-select {
+    background: transparent; border: none; color: #fff;
+    font-size: 13px; font-weight: 600; cursor: pointer; outline: none;
+  }
+  .user-select option { color: #111827; background: #fff; }
+  .role-badge {
+    background: #0ea5e9; color: #fff;
+    font-size: 10px; font-weight: 700;
+    padding: 2px 6px; border-radius: 4px; text-transform: uppercase;
+  }
+
+  /* Основной каркас на 100% высоты */
+  .shell { display: flex; flex: 1; min-height: 0; }
+  aside {
+    width: 220px;
+    background: var(--sidebar);
+    color: #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 12px 8px;
+    flex-shrink: 0;
+  }
+  .nav-group { display: flex; flex-direction: column; gap: 4px; }
+  .nav-title { font-size: 10px; text-transform: uppercase; color: #64748b; padding: 10px 12px 4px; font-weight: 700; letter-spacing: 0.5px; }
+  .nav-btn {
+    background: transparent; border: none; color: #e2e8f0;
+    text-align: left; padding: 9px 12px; border-radius: 7px;
+    font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 8px;
+    transition: 0.12s;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.08); }
+  .nav-btn.active { background: var(--accent); color: #fff; font-weight: 600; }
+
+  .help-card {
+    background: rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 12px;
+    color: #cbd5e1;
+  }
+  .help-card b { display: block; color: #fff; margin-bottom: 4px; }
+  .help-btn {
+    margin-top: 8px; width: 100%; background: #06b6d4; color: #fff;
+    border: none; padding: 7px; border-radius: 6px; font-weight: 600; font-size: 12px; cursor: pointer;
+  }
+
+  main { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+  .sub-header {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .sub-title { font-size: 16px; font-weight: 700; color: #111827; display: flex; align-items: center; gap: 8px; }
+  .sub-actions { display: flex; align-items: center; gap: 8px; }
+  .btn-blue {
+    background: var(--accent); color: #fff; border: none;
+    padding: 7px 13px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .btn-blue:hover { background: #0062d6; }
+  .btn-outline {
+    background: #fff; color: #374151; border: 1px solid var(--border);
+    padding: 7px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .btn-outline:hover { background: #f9fafb; }
+
+  .workspace { flex: 1; padding: 14px; overflow: auto; display: flex; flex-direction: column; }
+  .tab-pane { display: none; flex: 1; flex-direction: column; min-height: 0; }
+  .tab-pane.active { display: flex; }
+
+  /* Макет журнала как на скриншоте Моя Школа */
+  .journal-layout { display: grid; grid-template-columns: 1fr 340px; gap: 14px; flex: 1; min-height: 0; }
+  @media (max-width: 1080px) {
+    .journal-layout { grid-template-columns: 1fr; }
+    aside { width: 100%; flex-direction: row; overflow-x: auto; padding: 6px; }
+    .shell { flex-direction: column; }
+    .help-card, .nav-title { display: none; }
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    flex: 1;
+  }
+  .j-toolbar {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: #fff;
+  }
+  .j-filters { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .j-pill-box {
+    border: 1px solid var(--border); border-radius: 7px; padding: 5px 10px;
+    font-size: 12px; font-weight: 600; color: #374151; background: #f9fafb;
+  }
+  .search-input {
+    border: 1px solid var(--border); border-radius: 7px; padding: 5px 10px;
+    font-size: 12px; width: 200px; outline: none;
+  }
+  .search-input:focus { border-color: var(--accent); }
+
+  .table-scroll { flex: 1; overflow: auto; display: flex; flex-direction: column; }
+  table.ms-table { width: 100%; border-collapse: collapse; font-size: 13px; flex: 1; }
+  table.ms-table th, table.ms-table td {
+    border: 1px solid var(--border);
+    padding: 5px 7px;
+    text-align: center;
+    height: 33px;
+  }
+  table.ms-table th { background: #f8fafc; font-weight: 600; color: #475569; }
+  .th-month { font-size: 11px; text-transform: uppercase; color: #64748b; letter-spacing: 0.5px; }
+  .th-topic { background: #ede9fe !important; color: #5b21b6 !important; font-size: 11px; font-weight: 700; }
+  .th-active-day { background: #fef9c3 !important; color: #854d0e !important; }
+  .td-active-day { background: #fefce8; }
+  .v-head {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    height: 78px;
+    font-size: 11px;
+    white-space: nowrap;
+    padding: 4px 2px !important;
+  }
+  td.col-num { width: 36px; color: #6b7280; font-size: 12px; background: #fff; position: sticky; left: 0; z-index: 2; }
+  td.col-fio { text-align: left; font-weight: 500; white-space: nowrap; min-width: 225px; background: #fff; position: sticky; left: 36px; z-index: 2; }
+  th.col-fio-h { text-align: left; position: sticky; left: 36px; z-index: 3; }
+  th.col-num-h { position: sticky; left: 0; z-index: 3; }
+
+  select.cell-sel {
+    width: 42px; height: 24px; border: 1px solid transparent; border-radius: 4px;
+    font-weight: 700; text-align: center; cursor: pointer; background: transparent; font-size: 13px;
+  }
+  select.cell-sel:hover { border-color: #cbd5e1; background: #fff; }
+  .m-plus, .m-5 { color: #15803d; background: #dcfce7 !important; }
+  .m-4 { color: #1d4ed8; background: #dbeafe !important; }
+  .m-3, .m-О, .m-У, .m-Б { color: #b45309; background: #fef3c7 !important; }
+  .m-2, .m-Н { color: #dc2626; background: #fee2e2 !important; }
+
+  .score-badge { font-weight: 700; padding: 2px 7px; border-radius: 5px; font-size: 12px; }
+  .sb-good { background: #dcfce7; color: #166534; }
+  .sb-warn { background: #fef3c7; color: #92400e; }
+  .sb-bad { background: #fee2e2; color: #991b1b; }
+
+  /* Правая карточка замечаний и поощрений */
+  .side-card-head {
+    padding: 11px 14px; border-bottom: 1px solid var(--border);
+    font-weight: 700; font-size: 14px; background: #f8fafc;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .rem-form { padding: 12px; display: flex; flex-direction: column; gap: 9px; border-bottom: 1px solid var(--border); }
+  .rem-form select, .rem-form input {
+    width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px;
+  }
+  .rem-feed { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; max-height: 520px; }
+  .rem-card {
+    border: 1px solid var(--border); border-radius: 8px; padding: 9px 26px 9px 10px;
+    background: #f9fafb; font-size: 12.5px; position: relative;
+  }
+  .rem-card-top { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 3px; gap: 6px; }
+  .rem-meta { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .rem-del { position: absolute; right: 8px; top: 8px; border: none; background: none; color: #9ca3af; cursor: pointer; font-size: 13px; }
+  .rem-del:hover { color: #ef4444; }
+
+  /* Таблица рейтинга на всю высоту */
+  .rating-card { flex: 1; display: flex; flex-direction: column; }
+  .rating-table { width: 100%; height: 100%; border-collapse: collapse; font-size: 13px; }
+  .rating-table th, .rating-table td { border: 1px solid var(--border); padding: 7px 12px; text-align: center; }
+  .rating-table th { background: #f8fafc; font-weight: 600; color: #475569; height: 38px; }
+  .rating-table tbody tr:last-child td { height: 100%; vertical-align: top; }
+
+  /* Расписание */
+  .sched-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .day-box { background: #fff; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .day-box-head { background: var(--primary); color: #fff; padding: 9px 14px; font-weight: 700; font-size: 14px; }
+  .l-item { display: flex; justify-content: space-between; padding: 8px 14px; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .l-item:last-child { border-bottom: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h-left">
+    <div class="logo-wrap">
+      <span>моя школа</span>
+      <span class="logo-pill">Кабинет старосты</span>
+    </div>
+    <select id="schoolSelect" class="school-select" title="Выбор школы">
+      <option value="sosh2">МАОУ «СОШ №2» • 7-Б класс</option>
+      <option value="sosh3">МАОУ «СОШ №3» • 7-Б класс</option>
+    </select>
+  </div>
+  <div class="h-right">
+    <div class="sync-pill" id="syncPill">
+      <span class="dot" id="syncDot"></span>
+      <span id="syncText">Firebase: в реальном времени</span>
+    </div>
+    <div class="user-box">
+      <div class="avatar" id="userAvatar">ЗРВ</div>
+      <select id="staffSelect" class="user-select">
+        <option value="0">Зыков Ратибор Вячеславович</option>
+        <option value="1">Моторина Анастасия Олеговна</option>
+        <option value="2">Рябов Иван Сергеевич</option>
+      </select>
+      <span class="role-badge" id="userRole">СТАРОСТА</span>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside>
+    <div class="nav-group">
+      <div class="nav-title">Учебный процесс</div>
+      <button class="nav-btn active" data-tab="journal">📋 Журнал 7-Б класса</button>
+      <button class="nav-btn" data-tab="rating">🏆 Живой рейтинг</button>
+      <button class="nav-btn" data-tab="schedule">📅 Моё расписание</button>
+      <button class="nav-btn" data-tab="staff">👥 Сотрудники и школы</button>
+    </div>
+    <div class="help-card">
+      <b>Нужна помощь?</b>
+      Кл. рук.: Швецова М.Г.<br/>Синхронизация: Firebase RTDB
+      <button class="help-btn" id="btnExport">📥 Скачать в Excel (.csv)</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="sub-header">
+      <div class="sub-title" id="headerSchoolTitle">Журнал 7-Б класса (МАОУ «СОШ №2»)</div>
+      <div class="sub-actions">
+        <button class="btn-outline" id="btnAddDay">+ Добавить день</button>
+        <button class="btn-blue" id="btnForceSync">↻ Обновить</button>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <!-- ВКЛАДКА 1: ЖУРНАЛ -->
+      <div id="tab-journal" class="tab-pane active">
+        <div class="journal-layout">
+          <div class="card">
+            <div class="j-toolbar">
+              <div class="j-filters">
+                <span class="j-pill-box">Поведение и посещаемость 7-Б</span>
+                <span class="j-pill-box" id="activeAuthorBadge">Ответственный: Зыков Р. В.</span>
+              </div>
+              <input type="text" id="searchInput" class="search-input" placeholder="🔍 Поиск по ФИО ученика..." />
+            </div>
+            <div class="table-scroll">
+              <table class="ms-table" id="journalTable"></table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="side-card-head">
+              <span>⚡ Замечания, дежурство и похвала</span>
+            </div>
+            <div class="rem-form">
+              <select id="remStudent"></select>
+              <select id="remType">
+                <option value="5">Похвала (+5 баллов)</option>
+                <option value="3">Дежурство (+3 балла)</option>
+                <option value="3">Помощь классу (+3 балла)</option>
+                <option value="-10">Замечание (-10 баллов)</option>
+                <option value="-20">Грубое нарушение (-20 баллов)</option>
+              </select>
+              <input type="text" id="remNote" placeholder="Предмет и комментарий (напр.: Физика, помощь)" />
+              <button class="btn-blue" id="btnSaveRemark">Записать в журнал</button>
+            </div>
+            <div class="rem-feed" id="remFeed"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ВКЛАДКА 2: РЕЙТИНГ -->
+      <div id="tab-rating" class="tab-pane">
+        <div class="card rating-card">
+          <div class="side-card-head">
+            <span id="ratingTitle">Живой рейтинг дисциплины и поведения 7-Б класса</span>
+            <span style="font-size:12px; color:#6b7280; font-weight:400;">Стартовый баланс: 100 баллов • Обновляется в реальном времени</span>
+          </div>
+          <div class="table-scroll">
+            <table class="rating-table" id="ratingTable"></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ВКЛАДКА 3: РАСПИСАНИЕ -->
+      <div id="tab-schedule" class="tab-pane">
+        <div class="sched-grid" id="schedGrid"></div>
+      </div>
+
+      <!-- ВКЛАДКА 4: СОТРУДНИКИ -->
+      <div id="tab-staff" class="tab-pane">
+        <div class="card" style="padding:18px; max-width:720px;">
+          <h3 style="margin-bottom:10px; color:#1a3a6c;">Ответственные сотрудники и школы</h3>
+          <p style="font-size:13px; color:#4b5563; margin-bottom:14px;">
+            Все изменения сохраняются в облачную базу <b>Firebase Realtime Database</b> и мгновенно отображаются у всех сотрудников.
+          </p>
+          <div id="staffCards" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const DB_URL = "https://myschool-871fe-default-rtdb.firebaseio.com";
+
+const STAFF = [
+  { name: "Зыков Ратибор Вячеславович", short: "Зыков Р. В.", initials: "ЗРВ", role: "СТАРОСТА", color: "#ef4444" },
+  { name: "Моторина Анастасия Олеговна", short: "Моторина А. О.", initials: "МАО", role: "СОТРУДНИК", color: "#0ea5e9" },
+  { name: "Рябов Иван Сергеевич", short: "Рябов И. С.", initials: "РИС", role: "СОТРУДНИК", color: "#10b981" }
+];
+
+const STUDENTS = [
+  "Бастраков Никита Максимович", "Булашевская Анастасия Алексеевна", "Глиюн Полина Павловна",
+  "Емельянова Полина Дмитриевна", "Заморникова Мария Владимировна", "Зыков Ратибор Вячеславович",
+  "Иванов Александр Андреевич", "Карауш Степан Игоревич", "Киприн Алексей Викторович",
+  "Корнильев Дмитрий Александрович", "Лягоцкая Таисия Петровна", "Мальцева Марина Алексеевна",
+  "Мармышев Дмитрий Александрович", "Марченко Эвелина Андреевна", "Мистюков Сергей Алексеевич",
+  "Моторина Анастасия Олеговна", "Новосёлова Кристина Дмитриевна", "Пиданов Кирилл Денисович",
+  "Рыбалкина Яна Александровна", "Рябов Иван Сергеевич", "Сыпко Анастасия Ивановна",
+  "Худобородова Елизавета Александровна", "Шевчук Илья Антонович", "Шлегель Екатерина Александровна"
+];
+
+const DEFAULT_DAYS = ["25", "26", "27", "28"];
+const DEFAULT_MARKS_SOSH2 = {
+  "0_0":"+","0_1":"+","1_0":"Н","1_1":"+","2_0":"+","2_1":"Н","3_0":"+","3_1":"+",
+  "4_0":"+","4_1":"+","5_0":"+","5_1":"+","6_0":"+","6_1":"+","7_0":"Н","7_1":"Н",
+  "8_0":"+","8_1":"Н","9_0":"+","9_1":"+","10_0":"Н","10_1":"Н","11_0":"+","11_1":"О",
+  "12_0":"+","12_1":"О","13_0":"+","13_1":"+","14_0":"Н","14_1":"+","15_0":"+","15_1":"+",
+  "16_0":"+","16_1":"+","17_0":"+","17_1":"+","18_0":"+","18_1":"+","19_0":"+","19_1":"+",
+  "20_0":"+","20_1":"+","21_0":"+","21_1":"Н","22_0":"+","22_1":"+","23_0":"Н","23_1":"+"
+};
+
+const SCHEDULE = {
+  "Понедельник": [["07:00–07:30","Гр. Математика 7Б (98)"],["08:30–09:10","Классный час 7Б"],["09:20–10:00","География"],["10:15–10:55","Английский язык"],["11:10–11:50","Литература"],["12:00–12:40","Алгебра"],["12:50–13:30","Труд (2 урока)"]],
+  "Вторник": [["08:30–09:10","Читательская грамотность"],["09:20–10:55","Русский язык (2 урока)"],["11:10–11:50","Геометрия"],["12:00–12:40","Физкультура"],["12:50–13:30","Физика"],["13:40–14:20","ИЗО"],["20:00–20:30","Гр. География 7Б (117)"]],
+  "Среда": [["08:30–09:10","История"],["09:20–10:00","Алгебра"],["10:15–10:55","Английский (КР)"],["11:10–11:50","Литература"],["12:00–12:40","Вероятность и статистика"],["12:50–13:30","Информатика"],["13:40–14:20","Биология"],["15:00–15:30","Гр. История 7Б (144)"]],
+  "Четверг": [["07:00–07:30","Гр. Русский 7Б (44)"],["08:30–09:10","Классный час 7Б"],["09:20–10:00","Русский язык"],["10:15–10:55","Физкультура"],["11:10–11:50","Алгебра"],["12:00–12:40","История"],["12:50–13:30","Английский язык"],["13:40–14:20","Физика"],["15:00–15:40","Гр. Физика 7Б (55)"]],
+  "Пятница": [["08:30–09:10","Русский язык"],["09:20–10:00","География"],["10:15–10:55","Практикум по физ. задачам"],["11:10–11:50","Геометрия"],["12:00–12:40","История"],["12:50–13:30","ОФП"]]
+};
+
+let currentSchool = localStorage.getItem("ms_school") || "sosh2";
+let currentStaffIdx = parseInt(localStorage.getItem("ms_staff") || "0", 10);
+let searchQuery = "";
+
+let dbState = {
+  days: [...DEFAULT_DAYS],
+  marks: {},
+  remarks: {}
+};
+
+function getSchoolTitle() {
+  return currentSchool === "sosh2" ? "МАОУ «СОШ №2»" : "МАОУ «СОШ №3»";
+}
+
+function setSyncStatus(ok, msg) {
+  const dot = document.getElementById("syncDot");
+  const txt = document.getElementById("syncText");
+  dot.className = ok ? "dot" : "dot offline";
+  txt.textContent = msg;
+}
+
+// Загрузка данных из Firebase в реальном времени (REST + SSE)
+let eventSource = null;
+
+async function fetchSchoolData() {
+  try {
+    const res = await fetch(`${DB_URL}/schools/${currentSchool}.json`);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    if (data && data.days) {
+      dbState.days = Array.isArray(data.days) ? data.days : Object.values(data.days);
+      dbState.marks = data.marks || {};
+      dbState.remarks = data.remarks || {};
+    } else {
+      dbState = {
+        days: [...DEFAULT_DAYS],
+        marks: currentSchool === "sosh2" ? { ...DEFAULT_MARKS_SOSH2 } : {},
+        remarks: {}
+      };
+      await fetch(`${DB_URL}/schools/${currentSchool}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(dbState)
+      });
+    }
+    setSyncStatus(true, "Онлайн • Реальное время");
+    renderAll();
+  } catch (e) {
+    setSyncStatus(false, "Локальный режим (проверьте сеть)");
+    const saved = localStorage.getItem("ms_cache_" + currentSchool);
+    if (saved) dbState = JSON.parse(saved);
+    renderAll();
+  }
+}
+
+function startRealtimeStream() {
+  if (eventSource) {
+    eventSource.close();
+    eventSource = null;
+  }
+  try {
+    eventSource = new EventSource(`${DB_URL}/schools/${currentSchool}.json`);
+    eventSource.addEventListener("put", (e) => {
+      try {
+        const payload = JSON.parse(e.data);
+        if (payload.path === "/") {
+          if (payload.data) {
+            dbState.days = payload.data.days || [...DEFAULT_DAYS];
+            dbState.marks = payload.data.marks || {};
+            dbState.remarks = payload.data.remarks || {};
+          }
+        } else if (payload.path.startsWith("/marks/")) {
+          const k = payload.path.replace("/marks/", "");
+          if (payload.data === null) delete dbState.marks[k];
+          else dbState.marks[k] = payload.data;
+        } else if (payload.path.startsWith("/remarks/")) {
+          const id = payload.path.replace("/remarks/", "");
+          if (payload.data === null) delete dbState.remarks[id];
+          else dbState.remarks[id] = payload.data;
+        } else if (payload.path === "/days") {
+          if (payload.data) dbState.days = payload.data;
+        }
+        localStorage.setItem("ms_cache_" + currentSchool, JSON.stringify(dbState));
+        setSyncStatus(true, "Онлайн • Реальное время");
+        renderAll();
+      } catch (err) {}
+    });
+    eventSource.onerror = () => {
+      setSyncStatus(false, "Переподключение...");
+    };
+  } catch (e) {}
+}
+
+async function saveMark(sIdx, dIdx, val) {
+  const key = `${sIdx}_${dIdx}`;
+  if (val === "") delete dbState.marks[key];
+  else dbState.marks[key] = val;
+  localStorage.setItem("ms_cache_" + currentSchool, JSON.stringify(dbState));
+  renderAll();
+  try {
+    await fetch(`${DB_URL}/schools/${currentSchool}/marks/${key}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(val === "" ? null : val)
+    });
+  } catch (e) {}
+}
+
+async function addDay() {
+  const def = new Date().toLocaleDateString("ru-RU", { day: "2-digit" });
+  const label = prompt("Введите число или название столбца:", def);
+  if (!label) return;
+  dbState.days.push(label.trim());
+  localStorage.setItem("ms_cache_" + currentSchool, JSON.stringify(dbState));
+  renderAll();
+  try {
+    await fetch(`${DB_URL}/schools/${currentSchool}/days.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(dbState.days)
+    });
+  } catch (e) {}
+}
+
+async function addRemark() {
+  const sIdx = parseInt(document.getElementById("remStudent").value, 10);
+  const selType = document.getElementById("remType");
+  const delta = parseInt(selType.value, 10);
+  const label = selType.options[selType.selectedIndex].text.split("(")[0].trim();
+  const note = document.getElementById("remNote").value.trim() || label;
+  const author = STAFF[currentStaffIdx].short;
+  const id = "rem_" + Date.now();
+  const obj = {
+    id, sIdx, delta, label, note, author,
+    time: new Date().toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })
+  };
+  dbState.remarks[id] = obj;
+  document.getElementById("remNote").value = "";
+  localStorage.setItem("ms_cache_" + currentSchool, JSON.stringify(dbState));
+  renderAll();
+  try {
+    await fetch(`${DB_URL}/schools/${currentSchool}/remarks/${id}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(obj)
+    });
+  } catch (e) {}
+}
+
+async function deleteRemark(id) {
+  delete dbState.remarks[id];
+  localStorage.setItem("ms_cache_" + currentSchool, JSON.stringify(dbState));
+  renderAll();
+  try {
+    await fetch(`${DB_URL}/schools/${currentSchool}/remarks/${id}.json`, {
+      method: "DELETE"
+    });
+  } catch (e) {}
+}
+
+function calcStats() {
+  return STUDENTS.map((name, idx) => {
+    let score = 100;
+    let plus = 0, n = 0, o = 0, remNeg = 0, remPos = 0;
+    let gradeSum = 0, gradeCnt = 0;
+
+    dbState.days.forEach((_, dIdx) => {
+      const m = dbState.marks[`${idx}_${dIdx}`] || "";
+      if (m === "+") plus++;
+      if (m === "Н") { n++; score -= 1; }
+      if (m === "О") { o++; score -= 2; }
+      if (["5", "4", "3", "2"].includes(m)) {
+        const g = parseInt(m, 10);
+        gradeSum += g;
+        gradeCnt++;
+        if (g === 5) score += 2;
+        if (g === 4) score += 1;
+        if (g === 3) score -= 3;
+        if (g === 2) score -= 8;
+      }
+    });
+
+    Object.values(dbState.remarks).forEach(r => {
+      if (r && r.sIdx === idx) {
+        score += r.delta;
+        if (r.delta < 0) remNeg++;
+        if (r.delta > 0) remPos++;
+      }
+    });
+
+    const avg = gradeCnt > 0 ? (gradeSum / gradeCnt).toFixed(2).replace(".", ",") : "0,00";
+    return { idx, name, score, plus, n, o, remNeg, remPos, avg };
+  });
+}
+
+function renderAll() {
+  const st = STAFF[currentStaffIdx];
+  document.getElementById("userAvatar").textContent = st.initials;
+  document.getElementById("userAvatar").style.background = st.color;
+  document.getElementById("userRole").textContent = st.role;
+  document.getElementById("activeAuthorBadge").textContent = `Ответственный: ${st.short}`;
+  document.getElementById("headerSchoolTitle").textContent = `Журнал 7-Б класса (${getSchoolTitle()})`;
+  document.getElementById("ratingTitle").textContent = `Живой рейтинг дисциплины и поведения 7-Б класса (${getSchoolTitle()})`;
+
+  const stats = calcStats();
+  const sorted = [...stats].sort((a, b) => b.score - a.score || a.idx - b.idx);
+  const rankMap = {};
+  sorted.forEach((item, pos) => { rankMap[item.idx] = pos + 1; });
+
+  // Отрисовка журнала в стиле скриншота
+  const opts = ["", "+", "5", "4", "3", "2", "Н", "О", "У", "Б"];
+  const filtered = stats.filter(s => s.name.toLowerCase().includes(searchQuery.toLowerCase()));
+  const lastDayIdx = dbState.days.length - 1;
+
+  const thead = `
+    <thead>
+      <tr>
+        <th rowspan="2" class="col-num-h">№</th>
+        <th rowspan="2" class="col-fio-h">Список учащихся</th>
+        <th colspan="${dbState.days.length}" class="th-month">УЧЕБНЫЙ ПЕРИОД • ${getSchoolTitle()}</th>
+        <th rowspan="2" class="v-head">ср. балл<br/>по теме</th>
+        <th rowspan="2" class="v-head">рейтинг</th>
+        <th rowspan="2">Ср. ⇅</th>
+      </tr>
+      <tr>
+        ${dbState.days.map((d, i) => `<th class="${i === lastDayIdx ? 'th-active-day' : ''}">${d}</th>`).join("")}
+      </tr>
+    </thead>
+  `;
+
+  const tbody = filtered.map(s => {
+    const sbClass = s.score >= 95 ? "sb-good" : (s.score >= 80 ? "sb-warn" : "sb-bad");
+    const cells = dbState.days.map((_, dIdx) => {
+      const cur = dbState.marks[`${s.idx}_${dIdx}`] || "";
+      const cls = cur === "+" ? "m-plus" : (cur ? "m-" + cur : "");
+      return `<td class="${dIdx === lastDayIdx ? 'td-active-day' : ''}">
+        <select class="cell-sel ${cls}" data-s="${s.idx}" data-d="${dIdx}">
+          ${opts.map(o => `<option value="${o}" ${o === cur ? "selected" : ""}>${o}</option>`).join("")}
+        </select>
+      </td>`;
+    }).join("");
+
+    return `<tr>
+      <td class="col-num">${s.idx + 1}</td>
+      <td class="col-fio">${s.name}</td>
+      ${cells}
+      <td style="color:#6b7280;font-size:12px;">${s.avg}</td>
+      <td><span class="score-badge ${sbClass}">${s.score}</span></td>
+      <td style="font-weight:600;">${s.avg}</td>
+    </tr>`;
+  }).join("");
+
+  document.getElementById("journalTable").innerHTML = thead + `<tbody>${tbody}</tbody>`;
+
+  // Отрисовка ленты замечаний и похвал
+  const remArr = Object.values(dbState.remarks).filter(Boolean).sort((a, b) => b.id.localeCompare(a.id));
+  document.getElementById("remFeed").innerHTML = remArr.length === 0
+    ? `<div style="text-align:center;color:#6b7280;padding:20px;font-size:13px;">Записей пока нет. Выберите ученика и тип записи выше.</div>`
+    : remArr.map(r => `
+      <div class="rem-card">
+        <div class="rem-card-top">
+          <span>${STUDENTS[r.sIdx]}</span>
+          <span class="score-badge ${r.delta < 0 ? 'sb-bad' : 'sb-good'}">${r.delta > 0 ? '+' + r.delta : r.delta} б.</span>
+        </div>
+        <div>${r.note}</div>
+        <div class="rem-meta">Внёс: <b>${r.author}</b> • ${r.time}</div>
+        <button class="rem-del" data-del="${r.id}" title="Удалить">✕</button>
+      </div>
+    `).join("");
+
+  // Отрисовка живого рейтинга на всю высоту
+  document.getElementById("ratingTable").innerHTML = `
+    <thead>
+      <tr>
+        <th style="width:60px;">Место</th>
+        <th style="text-align:left;">ФИО ученика</th>
+        <th>Балл рейтинга</th>
+        <th>Присутствий (+)</th>
+        <th>Пропусков (Н)</th>
+        <th>Опозданий (О)</th>
+        <th>Замечаний</th>
+        <th>Похвал / Дежурств</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${sorted.map((s, pos) => {
+        const sbClass = s.score >= 95 ? "sb-good" : (s.score >= 80 ? "sb-warn" : "sb-bad");
+        return `<tr>
+          <td><b>${pos + 1}</b></td>
+          <td style="text-align:left;font-weight:500;">${s.name}</td>
+          <td><span class="score-badge ${sbClass}">${s.score} б.</span></td>
+          <td>${s.plus}</td>
+          <td>${s.n}</td>
+          <td>${s.o}</td>
+          <td><b>${s.remNeg}</b></td>
+          <td><b>${s.remPos}</b></td>
+        </tr>`;
+      }).join("")}
+    </tbody>
+  `;
+}
+
+function exportCSV() {
+  const stats = calcStats();
+  const header = ["№", "ФИО ученика", ...dbState.days, "Рейтинг", "Присутствий (+)", "Пропусков (Н)", "Опозданий (О)", "Замечаний", "Похвал"].join(";");
+  const rows = stats.map(s => {
+    const marks = dbState.days.map((_, d) => dbState.marks[`${s.idx}_${d}`] || "");
+    return [s.idx + 1, s.name, ...marks, s.score, s.plus, s.n, s.o, s.remNeg, s.remPos].join(";");
+  });
+  const csv = "﻿" + [header, ...rows].join("
+");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `Журнал_7Б_${currentSchool}.csv`;
+  a.click();
+}
+
+// Единый обработчик событий
+document.addEventListener("click", (e) => {
+  const tabBtn = e.target.closest(".nav-btn");
+  if (tabBtn) {
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+    tabBtn.classList.add("active");
+    document.getElementById("tab-" + tabBtn.dataset.tab).classList.add("active");
+  }
+  if (e.target.id === "btnAddDay") addDay();
+  if (e.target.id === "btnSaveRemark") addRemark();
+  if (e.target.id === "btnForceSync") fetchSchoolData();
+  if (e.target.id === "btnExport") exportCSV();
+  if (e.target.dataset.del) deleteRemark(e.target.dataset.del);
+});
+
+document.addEventListener("change", (e) => {
+  if (e.target.classList.contains("cell-sel")) {
+    saveMark(parseInt(e.target.dataset.s, 10), parseInt(e.target.dataset.d, 10), e.target.value);
+  }
+  if (e.target.id === "schoolSelect") {
+    currentSchool = e.target.value;
+    localStorage.setItem("ms_school", currentSchool);
+    fetchSchoolData();
+    startRealtimeStream();
+  }
+  if (e.target.id === "staffSelect") {
+    currentStaffIdx = parseInt(e.target.value, 10);
+    localStorage.setItem("ms_staff", currentStaffIdx);
+    renderAll();
+  }
+});
+
+document.getElementById("searchInput").addEventListener("input", (e) => {
+  searchQuery = e.target.value;
+  renderAll();
+});
+
+// Инициализация интерфейса
+document.getElementById("schoolSelect").value = currentSchool;
+document.getElementById("staffSelect").value = currentStaffIdx;
+document.getElementById("remStudent").innerHTML = STUDENTS.map((s, i) => `<option value="${i}">${i + 1}. ${s}</option>`).join("");
+
+document.getElementById("schedGrid").innerHTML = Object.entries(SCHEDULE).map(([day, list]) => `
+  <div class="day-box">
+    <div class="day-box-head">${day}</div>
+    ${list.map(([t, s]) => `<div class="l-item"><span>${s}</span><span style="color:#6b7280">${t}</span></div>`).join("")}
+  </div>
+`).join("");
+
+document.getElementById("staffCards").innerHTML = STAFF.map((s, i) => `
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border:1px solid #e5e7eb;border-radius:8px;background:#f9fafb;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="width:32px;height:32px;border-radius:50%;background:${s.color};color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;">${s.initials}</div>
+      <div><b>${s.name}</b><div style="font-size:12px;color:#6b7280;">Роль: ${s.role}</div></div>
+    </div>
+    <button class="btn-outline" onclick="document.getElementById('staffSelect').value='${i}';document.getElementById('staffSelect').dispatchEvent(new Event('change'));">Войти в профиль</button>
+  </div>
+`).join("");
+
+fetchSchoolData();
+startRealtimeStream();
+</script>
+</body>
+</html>
